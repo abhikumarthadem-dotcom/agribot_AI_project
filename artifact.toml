@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "AgriBot"
+version = "1.0.0"
+id = "artifacts/agribot"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19612
+
+[services.development]
+run = "pnpm --filter @workspace/agribot run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/agribot", "run", "build" ]
+publicDir = "artifacts/agribot/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19612"
+BASE_PATH = "/"
